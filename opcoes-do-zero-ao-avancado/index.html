@@ -425,7 +425,12 @@ footer a{color:var(--muted)}
 <script>
 /* ===== CONFIGURAÇÃO: edite só aqui ===== */
 const CONFIG = {
-  checkoutUrl: "",                         // link do checkout (Hotmart/Kiwify). Vazio = botões levam à oferta.
+  // Checkouts por plataforma. O padrão é usado sem parâmetro; outra plataforma com ?p=nome (ex.: ?p=kirvano).
+  checkouts: {
+    hotmart: "https://pay.hotmart.com/A108723125S",
+    kirvano: ""                            // cole aqui o link da Kirvano quando estiver pronto
+  },
+  defaultCheckout: "hotmart",
   price: "R$ 99,90",                       // preço exibido
   oldPrice: "R$ 149,90",                   // preço "de" riscado (opcional); deixe "" para esconder
   installments: "ou em até 12x no cartão"  // texto abaixo do preço (opcional)
@@ -437,7 +442,11 @@ $$("[data-old-price]").forEach(e=>{if(CONFIG.oldPrice)e.textContent="de "+CONFIG
 const num=v=>parseFloat(String(v).replace(/[^\d,]/g,"").replace(",","."));
 if(CONFIG.oldPrice&&num(CONFIG.oldPrice)>num(CONFIG.price)){$$("[data-off]").forEach(e=>e.textContent=`OFERTA −${Math.round((1-num(CONFIG.price)/num(CONFIG.oldPrice))*100)}%`);}else{$$("[data-deal]").forEach(e=>e.remove());}
 $$("[data-installments]").forEach(e=>e.textContent=CONFIG.installments);
-if(CONFIG.checkoutUrl)$$("[data-checkout]").forEach(a=>{a.href=CONFIG.checkoutUrl;a.rel="noopener";});
+/* checkout: escolhe a plataforma (?p=) e repassa os parâmetros da visita (afiliado, src, sck, utm...) */
+(()=>{const q=new URLSearchParams(location.search);const k=(q.get("p")||"").toLowerCase();
+const base=CONFIG.checkouts[k]||CONFIG.checkouts[CONFIG.defaultCheckout];if(!base)return;
+const u=new URL(base);q.forEach((v,n)=>{if(n!=="p"&&!u.searchParams.has(n))u.searchParams.set(n,v);});
+$$("[data-checkout]").forEach(a=>{a.href=u.toString();a.rel="noopener";});})();
 $("#year").textContent=new Date().getFullYear();
 const br=(v,d=2)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
 
