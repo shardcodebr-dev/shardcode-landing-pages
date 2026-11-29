@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opções do Zero ao Avançado | Guia para aprender a operar opções do zero</title>
+<meta name="description" content="Aprenda a operar opções do zero, passo a passo e em português. Do que é uma call até montar suas primeiras estratégias com risco controlado, na B3 e nos EUA.">
+<meta name="theme-color" content="#04100a">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://opcoes.shardcode.com.br/">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Opções do Zero ao Avançado">
+<meta property="og:description" content="Aprenda a operar opções do zero, passo a passo. 61 páginas, exemplos com números e um plano de 90 dias para começar.">
+<meta property="og:image" content="https://opcoes.shardcode.com.br/assets/og.png">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<!-- Meta Pixel / GA4: cole aqui os scripts de rastreamento quando tiver os IDs -->
+<style>
+:root{
+  --bg:#04100a; --bg2:#071810; --panel:#0a1f15; --panel2:#0d281b; --line:#173a29; --line2:#21503a;
+  --text:#e9f7ef; --muted:#8fb3a1; --dim:#5f8573;
+  --green:#19e68c; --green2:#12b76a; --lime:#b6f36a; --red:#ff5f5f; --amber:#ffc95c;
+  --display:"Sora",system-ui,sans-serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --max:1180px; --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgba(25,230,140,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(25,230,140,.035) 1px,transparent 1px);background-size:56px 56px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,48px)}
+p{margin:0}
+.up{color:var(--green)} .down{color:var(--red)}
+.label{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.lead{color:var(--muted);font-size:19px;max-width:640px}
+section{padding:100px 0;position:relative}
+.head{display:grid;gap:16px;margin-bottom:50px;max-width:780px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:#03130b;text-decoration:none;font-family:var(--display);font-weight:700;font-size:17px;padding:17px 30px;border-radius:10px;box-shadow:0 0 0 1px rgba(25,230,140,.4),0 16px 44px -14px rgba(25,230,140,.75);transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{background:#3ff0a3;transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--green)}
+
+.ticker{background:#020a06;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font-family:var(--mono);font-size:13px;height:36px;display:flex;align-items:center}
+.ticker .track{display:inline-flex;gap:34px;padding-left:34px;animation:tick 40s linear infinite}
+.ticker span b{color:var(--muted);font-weight:500;margin-right:8px}
+.ticker .tag{color:var(--dim)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+nav{position:sticky;top:0;z-index:30;background:rgba(4,16,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font-family:var(--display);font-size:17px;letter-spacing:-.01em;display:block;line-height:1.1}
+.brand small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+nav .btn{padding:10px 18px;font-size:14px;box-shadow:none}
+
+.hero{padding:70px 0 90px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(42px,5.8vw,72px);margin:20px 0 22px}
+.hero h1 span{color:var(--green);text-shadow:0 0 40px rgba(25,230,140,.35)}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12.5px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);color:var(--muted);background:rgba(10,31,21,.6)}
+.chip i{font-style:normal;color:var(--green)}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:46px;border:1px solid var(--line);border-radius:12px;background:rgba(7,24,16,.7);overflow:hidden;max-width:600px}
+.stats div{padding:16px 18px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats strong{display:block;font-family:var(--mono);font-size:26px;color:var(--green);line-height:1.1}
+.stats span{font-size:12.5px;color:var(--muted)}
+
+.visual{position:relative;height:540px}
+.visual .chart{position:absolute;left:-20px;top:40px;width:calc(100% + 60px);height:calc(100% - 40px)}
+.visual .chart path.curve{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cover{position:absolute;left:50%;top:50%;width:330px;transform:translate(-50%,-50%);filter:drop-shadow(0 40px 50px rgba(0,0,0,.75)) drop-shadow(0 0 60px rgba(25,230,140,.25))}
+.cover img{width:100%;height:auto}
+.greek{position:absolute;font-family:var(--mono);background:rgba(10,31,21,.92);border:1px solid var(--line2);border-radius:10px;padding:10px 14px;font-size:13px;box-shadow:0 14px 30px -10px rgba(0,0,0,.7);animation:bob 5s ease-in-out infinite}
+.greek b{display:block;font-size:20px;color:var(--green)}
+.greek small{color:var(--muted)}
+.g1{left:-10px;top:10px}.g2{right:-6px;top:30px;animation-delay:-1.2s}.g3{left:-10px;bottom:20px;animation-delay:-2.4s}.g4{right:-6px;bottom:60px;animation-delay:-3.6s}
+.g3 b{color:var(--lime)}.greek b{font-size:15px;max-width:150px;line-height:1.25}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pain div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
+.pain div::after{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--red),transparent)}
+.pain .num{font-family:var(--mono);color:var(--red);font-size:14px}
+.pain h3{font-size:20px;margin:10px 0 8px}
+.pain p{color:var(--muted);font-size:15.5px}
+.turn{margin-top:18px;background:linear-gradient(135deg,rgba(25,230,140,.12),rgba(25,230,140,.02));border:1px solid var(--line2);border-radius:var(--r);padding:26px 28px;display:flex;gap:18px;align-items:center}
+.turn .arrow{font-family:var(--mono);font-size:28px;color:var(--green)}
+.turn p{font-size:18px}
+
+.sim{background:var(--bg2);border-block:1px solid var(--line)}
+.simbox{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:var(--panel)}
+.tabs{border-right:1px solid var(--line);display:flex;flex-direction:column}
+.tabs button{all:unset;cursor:pointer;padding:18px 22px;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:600;font-size:15.5px;color:var(--muted);display:grid;gap:2px}
+.tabs button small{font-family:var(--mono);font-size:11.5px;color:var(--dim);font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--panel2);color:var(--text);box-shadow:inset 3px 0 0 var(--green)}
+.tabs button:hover{color:var(--text)}
+.tabs button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.plot{padding:26px 28px;display:grid;gap:18px;min-width:0}
+.plot svg{width:100%;height:auto;display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpis div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpis span{display:block;font-size:12px;color:var(--muted)}
+.kpis b{font-family:var(--mono);font-size:17px}
+.slider{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;font-size:14px;color:var(--muted)}
+.slider input{accent-color:var(--green);width:100%}
+.slider output{font-family:var(--mono);font-size:15px;color:var(--text);min-width:230px;text-align:right}
+.note{font-size:13px;color:var(--dim)}
+
+.chain{border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:var(--panel)}
+.row{display:grid;grid-template-columns:70px 1.2fr 130px 1.6fr;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);align-items:center;font-size:15.5px}
+.row:last-child{border:0}
+.row.th{background:#061309;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-block:12px}
+.row.part{background:var(--panel2);font-family:var(--display);font-weight:700;font-size:15px;color:var(--green);grid-template-columns:1fr}
+.row .c{font-family:var(--mono);color:var(--muted)}
+.row .t{font-weight:600}
+.row .d{color:var(--muted);font-size:14.5px}
+.lvl{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border-radius:6px;justify-self:start}
+.l1{background:rgba(182,243,106,.12);color:var(--lime)}
+.l2{background:rgba(25,230,140,.12);color:var(--green)}
+.l3{background:rgba(255,201,92,.12);color:var(--amber)}
+.row:not(.th):not(.part):hover{background:rgba(25,230,140,.04)}
+
+.preview{background:var(--bg2);border-block:1px solid var(--line)}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pages figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:10px}
+.pages img{width:100%;height:auto;border-radius:6px;background:#fff;cursor:zoom-in}
+.pages figcaption{font-size:14px;color:var(--muted);padding:2px 4px 4px}
+.pages figcaption b{display:block;color:var(--text);font-family:var(--display);font-size:15px}
+dialog{border:0;padding:0;background:transparent;max-width:min(760px,94vw)}
+dialog::backdrop{background:rgba(2,8,5,.9)}
+dialog img{max-height:92vh;width:auto;margin:auto;border-radius:6px}
+
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fit > div{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--panel)}
+.fit h3{font-size:21px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.fit h3 span{font-family:var(--mono);font-size:13px;padding:3px 8px;border-radius:6px}
+.fit .yes h3 span{background:rgba(25,230,140,.14);color:var(--green)}
+.fit .no h3 span{background:rgba(255,95,95,.14);color:var(--red)}
+.fit ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fit li{display:grid;grid-template-columns:24px 1fr;color:#cfe6da}
+.fit .yes li::before{content:"▲";color:var(--green);font-size:12px;padding-top:4px}
+.fit .no li::before{content:"▼";color:var(--red);font-size:12px;padding-top:4px}
+
+.offer .grid{display:grid;grid-template-columns:1fr 440px;gap:40px;align-items:center}
+.inc{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.inc li{display:grid;grid-template-columns:28px 1fr;color:#cfe6da}
+.inc li::before{content:"✓";color:var(--green);font-weight:800}
+.ticket{background:var(--panel);border:1px solid var(--line2);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(25,230,140,.35)}
+.ticket header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#061309;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.ticket header i{font-style:normal;color:var(--green)}
+.ticket .body{padding:22px;display:grid;gap:4px}
+.ticket .line{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.ticket .line span{color:var(--muted)}
+.ticket .line b{font-family:var(--mono);font-weight:500}
+.ticket .side{color:#03130b;background:var(--green);padding:2px 10px;border-radius:5px;font-family:var(--mono);font-weight:700;font-size:13px}
+.ticket .total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 8px}
+.ticket .total span{color:var(--muted)}
+.ticket .total strong{font-family:var(--mono);font-size:44px;color:var(--green);line-height:1}
+.ticket .old{text-align:right;font-family:var(--mono);color:var(--dim);text-decoration:line-through;font-size:15px;padding-top:10px}
+.ticket .inst{text-align:right;font-size:13px;color:var(--muted)}
+.ticket .btn{width:100%;margin-top:14px}
+.ticket .safe{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin-top:12px}
+
+.faq{max-width:840px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+summary{cursor:pointer;list-style:none;font-family:var(--display);font-size:18.5px;font-weight:600;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--green);font-size:24px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:12px;font-size:16px}
+
+.final{text-align:center;padding:90px 0}
+.final .wrap{display:grid;justify-items:center;gap:22px}
+.final h2{max-width:760px}
+
+footer{border-top:1px solid var(--line);padding:40px 0 50px;color:var(--dim);font-size:13.5px;background:#020a06}
+footer .wrap{display:grid;gap:14px}
+footer .by{display:flex;align-items:center;gap:12px;color:var(--muted)}
+footer .by img{height:18px;width:auto;opacity:.85}
+footer a{color:var(--muted)}
+.mcta{display:none}
+
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:st;position:relative}
+.steps::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:2px;background:linear-gradient(90deg,var(--lime),var(--green),var(--amber));opacity:.5}
+.step{position:relative;display:grid;gap:10px}
+.step .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:2px solid var(--green);font-family:var(--mono);font-weight:700;font-size:18px;color:var(--green);position:relative;z-index:1}
+.step h3{font-size:19px}
+.step p{color:var(--muted);font-size:15px}
+.step small{font-family:var(--mono);font-size:12px;color:var(--dim)}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr;row-gap:34px}.steps::before{display:none}}
+@media (max-width:600px){.steps{grid-template-columns:1fr}.step{grid-template-columns:56px 1fr;column-gap:16px}.step .dot{grid-row:span 3}}
+
+@media (max-width:980px){
+  .hero .wrap,.offer .grid{grid-template-columns:1fr}
+  .visual{height:440px;order:-1}
+  .cover{width:260px}
+  .pain{grid-template-columns:1fr}
+  .simbox{grid-template-columns:1fr}
+  .tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .tabs button{border-bottom:0;border-right:1px solid var(--line);white-space:nowrap;padding:14px 18px}
+  .tabs button[aria-selected="true"]{box-shadow:inset 0 -3px 0 var(--green)}
+  .kpis{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:44px 1fr;row-gap:6px}
+  .row .lvl,.row .d{grid-column:2}
+  .row.th{display:none}
+  .pages{grid-template-columns:1fr 1fr;gap:12px}
+  .fit{grid-template-columns:1fr}
+  section{padding:76px 0}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .hero{padding-top:28px}
+  .visual{height:360px}
+  .cover{width:215px}
+  .greek{padding:7px 9px;font-size:10.5px}.greek b{font-size:12px;max-width:96px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2){border-right:0}
+  .stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .cta .btn{width:100%}
+  nav .btn{display:none}
+  .slider{grid-template-columns:1fr;gap:8px}
+  .slider output{text-align:left;min-width:0}
+  .plot{padding:18px}
+  .pages figcaption{font-size:12.5px}
+  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(150%);transition:transform .25s}
+  .mcta.show{transform:none}
+  .mcta .btn{width:100%}
+  footer{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.visual .chart path.curve{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-label="Mini glossário de opções">
+  <div class="track" id="track"></div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="8" fill="#0d281b" stroke="#21503a"/><path d="M6 24h11l11-14" fill="none" stroke="#19e68c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><b>Opções do Zero ao Avançado</b><small>Guia · B3 e EUA</small></span>
+    </a>
+    <a class="btn" href="#oferta" data-checkout>Comprar o guia</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="chips"><span class="chip"><i>●</i> Para iniciantes</span><span class="chip">Passo a passo</span><span class="chip">PDF · 61 páginas</span></div>
+      <h1>Aprenda a operar opções <span>do zero.</span></h1>
+      <p class="lead">Nunca operou opções? Este guia começa pelo básico (o que é uma call, uma put, um strike) e leva você, passo a passo, até montar suas primeiras estratégias com risco controlado. Tudo em português, com exemplos em reais e sem pular nenhuma conta.</p>
+      <div class="cta">
+        <a class="btn" href="#oferta" data-checkout>Quero o guia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#trilha">Ver como você vai aprender</a>
+      </div>
+      <div class="stats">
+        <div><strong>61</strong><span>páginas</span></div>
+        <div><strong>17</strong><span>capítulos</span></div>
+        <div><strong>20+</strong><span>estratégias</span></div>
+        <div><strong>5</strong><span>estudos de caso</span></div>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <svg class="chart" viewBox="0 0 600 500" preserveAspectRatio="none">
+        <defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19e68c" stop-opacity=".28"/><stop offset="1" stop-color="#19e68c" stop-opacity="0"/></linearGradient></defs>
+        <line x1="0" y1="330" x2="600" y2="330" stroke="#21503a" stroke-dasharray="4 6"/>
+        <path d="M0 380 L330 380 L600 90 L600 500 L0 500Z" fill="url(#gf)"/>
+        <path class="curve" d="M0 380 L330 380 L600 90" fill="none" stroke="#19e68c" stroke-width="3"/>
+      </svg>
+      <div class="cover"><img src="/assets/mockup-guia.webp" alt="" width="760" height="1165"></div>
+      <div class="greek g1"><small>Call</small><b>direito de comprar</b></div>
+      <div class="greek g2"><small>Prêmio</small><b>R$ 0,58</b></div>
+      <div class="greek g3"><small>Put</small><b>direito de vender</b></div>
+      <div class="greek g4"><small>Risco máximo</small><b>definido</b></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="head"><span class="label">// Talvez você esteja aqui</span><h2>Você quer aprender opções, mas não sabe por onde começar</h2></div>
+    <div class="pain">
+      <div><span class="num">01 ▼</span><h3>Muito termo estranho</h3><p>Call, put, strike, prêmio, delta, theta… Cada vídeo usa palavras que ninguém explicou antes, e a sensação é de chegar no meio da aula.</p></div>
+      <div><span class="num">02 ▼</span><h3>Conteúdo solto, sem ordem</h3><p>Um tutorial ensina uma estratégia, outro fala de outra coisa. Falta uma trilha que comece no básico e vá subindo na ordem certa.</p></div>
+      <div><span class="num">03 ▼</span><h3>Medo de perder dinheiro</h3><p>Você já ouviu histórias de quem perdeu tudo com opções e não quer começar errando. Com razão: sem entender o risco, é fácil.</p></div>
+    </div>
+    <div class="turn"><span class="arrow">▲</span><p>Este guia foi escrito para quem está começando: cada conceito é explicado antes de ser usado, com exemplos em reais, e você aprende a medir o risco antes de colocar dinheiro.</p></div>
+  </div>
+</section>
+
+<section id="trilha" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head"><span class="label">// Como você vai aprender</span><h2>Uma trilha simples, do primeiro conceito à primeira operação</h2></div>
+    <div class="steps">
+      <div class="step"><div class="dot">1</div><h3>Entenda o básico</h3><p>O que é uma opção, call e put, strike, prêmio e vencimento, com exemplos do dia a dia.</p><small>Capítulos 1 a 3</small></div>
+      <div class="step"><div class="dot">2</div><h3>Faça suas primeiras operações</h3><p>As quatro operações básicas e o passo a passo da primeira ordem no home broker, começando no simulador.</p><small>Capítulos 2 e 4</small></div>
+      <div class="step"><div class="dot">3</div><h3>Entenda preço e risco</h3><p>Por que uma opção custa o que custa, as gregas explicadas sem mistério e as estratégias com risco definido.</p><small>Capítulos 5 a 10</small></div>
+      <div class="step"><div class="dot">4</div><h3>Opere com plano</h3><p>Tamanho de posição, quando sair, imposto e um plano de 90 dias para ganhar experiência com segurança.</p><small>Capítulos 12 a 17</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sim" id="simulador">
+  <div class="wrap">
+    <div class="head"><span class="label">// Experimente</span><h2>Veja, na prática, como uma opção ganha e perde</h2>
+      <p class="lead">Comece pela "Compra de call" e arraste o preço da ação: o gráfico mostra quanto você ganharia ou perderia no vencimento. No livro, você aprende a montar e a ler cada um desses gráficos. Os números são do exemplo usado no livro (ação a R$ 30).</p></div>
+    <div class="simbox">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="plot">
+        <svg id="pay" viewBox="0 0 640 300" role="img" aria-label="Gráfico de payoff da estratégia selecionada"></svg>
+        <div class="slider"><label for="px">Preço da ação no vencimento</label><input type="range" id="px" min="22" max="38" step="0.1" value="33"><output id="out"></output></div>
+        <div class="kpis" id="kpis"></div>
+        <p class="note">Resultado por ação, no vencimento, sem custos operacionais. Um lote tem 100 ações. Exemplo educacional.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="conteudo">
+  <div class="wrap">
+    <div class="head"><span class="label">// O conteúdo</span><h2>17 capítulos, na ordem certa para aprender</h2><p class="lead">Você começa pelo básico e só avança quando o capítulo anterior já deu a base. Os capítulos avançados ficam para quando você estiver pronto.</p></div>
+    <div class="chain" id="chain">
+      <div class="row th"><span>Cap.</span><span>Tema</span><span>Nível</span><span>Você vai saber</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="preview" id="por-dentro">
+  <div class="wrap">
+    <div class="head"><span class="label">// Por dentro</span><h2>Veja algumas páginas</h2><p class="lead">Tabelas, gráficos de payoff e exemplos numéricos em todos os capítulos. Clique para ampliar.</p></div>
+    <div class="pages">
+      <figure><img src="/assets/pagina-17.webp" alt="Página do cálculo de Black-Scholes" loading="lazy" width="910" height="1287"><figcaption><b>Black-Scholes passo a passo</b>Do d1 ao preço final.</figcaption></figure>
+      <figure><img src="/assets/pagina-21.webp" alt="Página com resumo das gregas" loading="lazy" width="910" height="1287"><figcaption><b>As gregas na prática</b>Tabela-resumo e gregas da carteira.</figcaption></figure>
+      <figure><img src="/assets/pagina-29.webp" alt="Página do iron condor" loading="lazy" width="910" height="1287"><figcaption><b>Estratégias com payoff</b>Breakevens e risco máximo.</figcaption></figure>
+      <figure><img src="/assets/pagina-39.webp" alt="Página de análise técnica" loading="lazy" width="910" height="1287"><figcaption><b>Análise técnica</b>Strike, prazo e estrutura pelo gráfico.</figcaption></figure>
+      <figure><img src="/assets/pagina-54.webp" alt="Página de estudo de caso" loading="lazy" width="910" height="1287"><figcaption><b>Estudos de caso</b>Iron condor com e sem ajuste.</figcaption></figure>
+      <figure><img src="/assets/pagina-2.webp" alt="Sumário do guia" loading="lazy" width="910" height="1287"><figcaption><b>Sumário completo</b>17 capítulos e 3 anexos.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head"><span class="label">// Para quem é</span><h2>Feito para quem está começando e quer aprender do jeito certo</h2></div>
+    <div class="fit">
+      <div class="yes"><h3><span>CALL</span> É para você se…</h3><ul>
+        <li>Nunca operou opções e quer aprender do zero</li>
+        <li>Já tentou entender opções por vídeos e se perdeu no meio</li>
+        <li>Investe (ou quer investir) em ações e quer conhecer o próximo passo</li>
+        <li>Quer aprender a proteger a carteira ou gerar renda com risco controlado</li>
+        <li>Prefere entender antes de arriscar o próprio dinheiro</li>
+      </ul></div>
+      <div class="no"><h3><span>PUT</span> Não é para você se…</h3><ul>
+        <li>Procura uma fórmula de ganho rápido ou garantido</li>
+        <li>Quer recomendações de compra e venda prontas</li>
+        <li>Não quer dedicar um tempo para estudar com calma</li>
+        <li>Pretende começar com dinheiro que não pode perder</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="oferta" style="padding-top:20px">
+  <div class="wrap grid">
+    <div>
+      <span class="label">// Oferta</span>
+      <h2 style="margin-top:14px">Tudo o que você recebe</h2>
+      <ul class="inc">
+        <li>Guia em PDF com 61 páginas, do básico ao avançado</li>
+        <li>Todos os termos explicados antes de serem usados, mais um glossário</li>
+        <li>Passo a passo da sua primeira ordem no home broker</li>
+        <li>As primeiras estratégias, com gráficos e exemplos em reais</li>
+        <li>Como calcular o preço e o risco de uma opção (com planilha em Excel)</li>
+        <li>Como declarar e pagar o imposto, sem susto</li>
+        <li>Plano de 90 dias e checklist para começar com segurança</li>
+      </ul>
+    </div>
+    <div class="ticket">
+      <header><span>Boleta de compra</span><i>● acesso imediato</i></header>
+      <div class="body">
+        <div class="line"><span>Ativo</span><b>OPCOES-GUIA</b></div>
+        <div class="line"><span>Natureza</span><b class="side">COMPRA</b></div>
+        <div class="line"><span>Quantidade</span><b>1 guia (PDF)</b></div>
+        <div class="line"><span>Garantia</span><b>7 dias</b></div>
+        <div class="old" data-old-price></div>
+        <div class="total"><span>Total</span><strong data-price></strong></div>
+        <div class="inst" data-installments></div>
+        <a class="btn" href="#oferta" data-checkout>Enviar ordem · Comprar agora</a>
+        <div class="safe">🔒 Pagamento processado pela plataforma de vendas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head" style="margin-inline:auto;text-align:center;justify-items:center"><span class="label">// Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details><summary>Nunca operei opções. O guia serve para mim?</summary><p>Sim, ele foi pensado para isso. A Parte I começa do zero: o que é uma opção, como ela funciona na B3 e as quatro operações básicas. Basta saber o que é uma ação; o resto o livro explica.</p></details>
+      <details><summary>Preciso saber matemática?</summary><p>Não além do básico. Todas as contas são feitas passo a passo, com números de exemplo, e o livro mostra como deixar uma planilha calcular por você.</p></details>
+      <details><summary>Quanto dinheiro preciso para começar?</summary><p>Para aprender, nenhum: o livro recomenda começar numa conta de simulação. Quando for para o real, a orientação é começar pequeno, com uma parte do patrimônio que você aceita arriscar, e só aumentar depois de ter um histórico.</p></details>
+      <details><summary>E se eu já souber o básico?</summary><p>Você pode pular direto para a Parte II (precificação e estratégias) ou para a Parte III (gestão de risco, opções nos EUA e impostos).</p></details>
+      <details><summary>Como recebo o guia?</summary><p>Depois da confirmação do pagamento, você recebe o acesso ao PDF por e-mail e na área de membros da plataforma de pagamento.</p></details>
+      <details><summary>Funciona no celular?</summary><p>Sim. O PDF abre em qualquer celular, tablet ou computador. Para tabelas e fórmulas, a leitura no computador ou tablet é mais confortável.</p></details>
+      <details><summary>O guia fala de opções nos Estados Unidos?</summary><p>Sim. Há um capítulo sobre o mercado americano (contratos, opções de índice, LEAPS, abertura de conta e níveis de aprovação), além da tributação pela Lei 14.754.</p></details>
+      <details><summary>O guia traz recomendações de investimento?</summary><p>Não. O conteúdo é educacional: ensina como as opções funcionam e como analisar e controlar o risco. As decisões são sempre suas.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Basta pedir o reembolso pela plataforma de pagamento dentro desse prazo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <span class="label">// Próximo passo</span>
+    <h2>Comece hoje a aprender opções, do jeito certo.</h2>
+    <a class="btn" href="#oferta" data-checkout>Quero o guia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+</main>
+
+<div class="mcta" id="mcta"><a class="btn" href="#oferta" data-checkout>Quero o guia · <span data-price></span></a></div>
+<dialog id="zoom"><img alt="" id="zoomImg"></dialog>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--muted)">Aviso:</b> material educacional, sem recomendação de investimento. Operações com opções envolvem riscos e podem gerar perdas, inclusive superiores ao capital investido em algumas estratégias. Os exemplos numéricos são ilustrativos e não garantem resultados futuros.</p>
+    <div class="by">Um produto <a href="https://www.shardcode.com.br" aria-label="Shard Code"><img src="/assets/logo.png" alt="Shard Code" width="600" height="80"></a></div>
+    <p>© <span id="year">2026</span> Opções do Zero ao Avançado</p>
+  </div>
+</footer>
+
+<script>
+/* ===== CONFIGURAÇÃO: edite só aqui ===== */
+const CONFIG = {
+  checkoutUrl: "",                         // link do checkout (Hotmart/Kiwify). Vazio = botões levam à oferta.
+  price: "R$ 99,90",                       // preço exibido
+  oldPrice: "",                            // preço "de" riscado (opcional), ex.: "R$ 97"
+  installments: "ou em até 12x no cartão"  // texto abaixo do preço (opcional)
+};
+/* ======================================= */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+$$("[data-price]").forEach(e=>e.textContent=CONFIG.price);
+$$("[data-old-price]").forEach(e=>{if(CONFIG.oldPrice)e.textContent="de "+CONFIG.oldPrice;else e.remove();});
+$$("[data-installments]").forEach(e=>e.textContent=CONFIG.installments);
+if(CONFIG.checkoutUrl)$$("[data-checkout]").forEach(a=>{a.href=CONFIG.checkoutUrl;a.rel="noopener";});
+$("#year").textContent=new Date().getFullYear();
+const br=(v,d=2)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* faixa de cotações: valores do exemplo do livro */
+const tk=[["MINI GLOSSÁRIO",""],["CALL","direito de comprar"],["PUT","direito de vender"],["STRIKE","preço combinado"],["PRÊMIO","preço da opção"],["VENCIMENTO","data limite do direito"],["TITULAR","quem compra a opção"],["LANÇADOR","quem vende a opção"],["LOTE","100 ações"],["BREAKEVEN","ponto de empate"],["PAYOFF","resultado no vencimento"]];
+const th=tk.map(([a,b])=>b?`<span><b>${a}</b><span class="up">${b}</span></span>`:`<span class="tag">// ${a}</span>`).join("");
+$("#track").innerHTML=th+th;
+
+/* grade de capítulos */
+const caps=[["Parte I · Fundamentos"],
+["01","O que são opções","l1","Call, put, strike, prêmio, vencimento e para que servem"],
+["02","Opções na B3","l1","Ler códigos, vencimentos semanais, lote, margem, custos e sua primeira ordem"],
+["03","Payoff e moneyness","l1","ITM, ATM, OTM, valor intrínseco e extrínseco, breakeven"],
+["04","Primeiras estratégias","l1","Compra de call e put, venda coberta, venda de put com caixa"],
+["Parte II · Precificação e estratégias"],
+["05","Black-Scholes","l2","Calcular o preço justo de uma opção, passo a passo"],
+["06","As gregas","l2","Delta, gama, theta, vega e rho na mão e no Excel"],
+["07","Volatilidade","l2","Histórica, implícita, IV Rank, skew e movimento esperado"],
+["08","Travas verticais","l2","Alta e baixa, débito e crédito, com relação ganho/risco"],
+["09","Estratégias de volatilidade","l2","Straddle, strangle, borboleta, iron condor e calendário"],
+["10","Estratégias avançadas","l3","Collar, sintético, ratio, iron butterfly, jade lizard, PMCC, roda e box"],
+["Parte III · Avançado"],
+["11","Análise técnica para opções","l3","Usar suporte, médias, IFR, Bollinger e ATR para escolher strike e prazo"],
+["12","Gestão por gregas","l3","Delta neutro, ajustes, rolagem, tamanho de posição e estresse"],
+["13","Opções nos EUA","l3","Contratos, SPX, LEAPS, conta, níveis de aprovação e vocabulário"],
+["14","Plataformas","l2","Como escolher corretora e ferramentas no Brasil e no exterior"],
+["15","Impostos","l2","DARF mensal da B3 e apuração anual do exterior (Lei 14.754)"],
+["16","Estudos de caso","l3","Cinco operações completas, do plano ao imposto"],
+["17","Plano de ação","l1","Roteiro de 90 dias, checklist e os 10 erros mais comuns"]];
+const nm={l1:"INICIANTE",l2:"INTERMEDIÁRIO",l3:"AVANÇADO"};
+$("#chain").insertAdjacentHTML("beforeend",caps.map(c=>c.length===1?`<div class="row part">${c[0]}</div>`:`<div class="row"><span class="c">${c[0]}</span><span class="t">${c[1]}</span><span class="lvl ${c[2]}">${nm[c[2]]}</span><span class="d">${c[3]}</span></div>`).join(""));
+
+/* simulador de payoff (mesmos números dos capítulos 4, 8, 9 e 10) */
+const C=(S,K)=>Math.max(S-K,0), P=(S,K)=>Math.max(K-S,0);
+const ST=[
+ {n:"Compra de call",s:"call 32 · prêmio 0,58",f:S=>C(S,32)-0.58,k:[["Custo","−0,58","down"],["Ganho máx.","Ilimitado","up"],["Perda máx.","−0,58","down"],["Breakeven","32,58",""]]},
+ {n:"Venda de put",s:"put 28 · prêmio 0,36",f:S=>0.36-P(S,28),k:[["Crédito","+0,36","up"],["Ganho máx.","+0,36","up"],["Perda máx.","−27,64","down"],["Breakeven","27,64",""]]},
+ {n:"Trava de alta",s:"call 30/32 · débito 0,78",f:S=>C(S,30)-C(S,32)-0.78,k:[["Custo","−0,78","down"],["Ganho máx.","+1,22","up"],["Perda máx.","−0,78","down"],["Breakeven","30,78",""]]},
+ {n:"Iron condor",s:"26/28/32/34 · crédito 0,66",f:S=>0.66-P(S,28)+P(S,26)-C(S,32)+C(S,34),k:[["Crédito","+0,66","up"],["Ganho máx.","+0,66","up"],["Perda máx.","−1,34","down"],["Breakevens","27,34 · 32,66",""]]},
+ {n:"Straddle comprado",s:"call + put 30 · custo 2,42",f:S=>C(S,30)+P(S,30)-2.42,k:[["Custo","−2,42","down"],["Ganho máx.","Ilimitado","up"],["Perda máx.","−2,42","down"],["Breakevens","27,58 · 32,42",""]]},
+ {n:"Collar",s:"ações + put 28 + call 32",f:S=>(S-30)+P(S,28)-C(S,32)+0.22,k:[["Crédito","+0,22","up"],["Ganho máx.","+2,22","up"],["Perda máx.","−1,78","down"],["Breakeven","29,78",""]]}
+];
+let cur=0,W=640,H=300,FS=11; const pad={l:44,r:14,t:16,b:30},x0=22,x1=38;
+const sx=S=>pad.l+(S-x0)/(x1-x0)*(W-pad.l-pad.r);
+function draw(){
+  const svg=$("#pay"), narrow=svg.parentElement.clientWidth<520; W=narrow?360:640; H=narrow?260:300; FS=narrow?12:11;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const s=ST[cur], pts=[]; for(let S=x0;S<=x1+1e-9;S+=0.05)pts.push([S,s.f(S)]);
+  let lo=Math.min(...pts.map(p=>p[1])), hi=Math.max(...pts.map(p=>p[1])); lo=Math.max(lo,-6); const m=(hi-lo)*.12||1; lo-=m; hi+=m;
+  const sy=v=>pad.t+(hi-Math.max(v,lo))/(hi-lo)*(H-pad.t-pad.b), y0=sy(0);
+  const line=pts.map((p,i)=>(i?"L":"M")+sx(p[0]).toFixed(1)+" "+sy(p[1]).toFixed(1)).join(" ");
+  const area=line+` L${sx(x1)} ${y0} L${sx(x0)} ${y0} Z`;
+  let g=""; for(let S=22;S<=38;S+=(W<500?4:2))g+=`<line x1="${sx(S)}" y1="${pad.t}" x2="${sx(S)}" y2="${H-pad.b}" stroke="#173a29"/><text x="${sx(S)}" y="${H-10}" fill="#5f8573" font-size="${FS}" text-anchor="middle" font-family="JetBrains Mono, monospace">${S}</text>`;
+  const step=(hi-lo)>8?2:(hi-lo)>3?1:0.5; for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<text x="${pad.l-8}" y="${sy(v)+4}" fill="#5f8573" font-size="${FS}" text-anchor="end" font-family="JetBrains Mono, monospace">${br(v,step<1?1:0)}</text>`;
+  const px=+$("#px").value, r=s.f(px), X=sx(px), Y=sy(r);
+  $("#pay").innerHTML=`<defs><clipPath id="ab"><rect x="0" y="0" width="${W}" height="${y0}"/></clipPath><clipPath id="bl"><rect x="0" y="${y0}" width="${W}" height="${H}"/></clipPath></defs>${g}
+   <path d="${area}" fill="rgba(25,230,140,.18)" clip-path="url(#ab)"/><path d="${area}" fill="rgba(255,95,95,.16)" clip-path="url(#bl)"/>
+   <line x1="${pad.l}" y1="${y0}" x2="${W-pad.r}" y2="${y0}" stroke="#8fb3a1" stroke-width="1"/>
+   <path d="${line}" fill="none" stroke="#19e68c" stroke-width="2.6" stroke-linejoin="round"/>
+   <line x1="${X}" y1="${pad.t}" x2="${X}" y2="${H-pad.b}" stroke="#e9f7ef" stroke-dasharray="3 4" opacity=".5"/>
+   <circle cx="${X}" cy="${Y}" r="6" fill="${r>=0?"#19e68c":"#ff5f5f"}" stroke="#04100a" stroke-width="2"/>`;
+  $("#out").innerHTML=`R$ ${br(px)} → <span class="${r>=0?"up":"down"}">${r>=0?"+":"−"}R$ ${br(Math.abs(r))}/ação</span>`;
+  $("#kpis").innerHTML=s.k.map(([a,b,c])=>`<div><span>${a}</span><b class="${c}">${b}</b></div>`).join("");
+}
+$("#tabs").innerHTML=ST.map((s,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${s.n}<small>${s.s}</small></button>`).join("");
+$$("#tabs button").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.i;$$("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));draw();}));
+$("#px").addEventListener("input",draw); addEventListener("resize",draw); draw();
+
+/* zoom das páginas e botão fixo no celular */
+const dlg=$("#zoom"),zi=$("#zoomImg");
+$$(".pages img").forEach(i=>i.addEventListener("click",()=>{zi.src=i.src;zi.alt=i.alt;dlg.showModal();}));
+dlg.addEventListener("click",()=>dlg.close());
+const mc=$("#mcta"),of=$("#oferta");
+addEventListener("scroll",()=>{const r=of.getBoundingClientRect();mc.classList.toggle("show",scrollY>700&&!(r.top<innerHeight&&r.bottom>0));},{passive:true});
+</script>
+</body>
+</html>
