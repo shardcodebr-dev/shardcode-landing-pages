@@ -132,15 +132,6 @@ nav .btn{padding:10px 18px;font-size:14px;box-shadow:none}
 .l3{background:rgba(255,201,92,.12);color:var(--amber)}
 .row:not(.th):not(.part):hover{background:rgba(25,230,140,.04)}
 
-.preview{background:var(--bg2);border-block:1px solid var(--line)}
-.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pages figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;display:grid;gap:10px}
-.pages img{width:100%;height:auto;border-radius:6px;background:#fff;cursor:zoom-in}
-.pages figcaption{font-size:14px;color:var(--muted);padding:2px 4px 4px}
-.pages figcaption b{display:block;color:var(--text);font-family:var(--display);font-size:15px}
-dialog{border:0;padding:0;background:transparent;max-width:min(760px,94vw)}
-dialog::backdrop{background:rgba(2,8,5,.9)}
-dialog img{max-height:92vh;width:auto;margin:auto;border-radius:6px}
 
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .fit > div{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--panel)}
@@ -216,7 +207,6 @@ footer a{color:var(--muted)}
   .row{grid-template-columns:44px 1fr;row-gap:6px}
   .row .lvl,.row .d{grid-column:2}
   .row.th{display:none}
-  .pages{grid-template-columns:1fr 1fr;gap:12px}
   .fit{grid-template-columns:1fr}
   section{padding:76px 0}
 }
@@ -234,7 +224,6 @@ footer a{color:var(--muted)}
   .slider{grid-template-columns:1fr;gap:8px}
   .slider output{text-align:left;min-width:0}
   .plot{padding:18px}
-  .pages figcaption{font-size:12.5px}
   .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(150%);transition:transform .25s}
   .mcta.show{transform:none}
   .mcta .btn{width:100%}
@@ -342,20 +331,6 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
-<section class="preview" id="por-dentro">
-  <div class="wrap">
-    <div class="head"><span class="label">// Por dentro</span><h2>Veja algumas páginas</h2><p class="lead">Tabelas, gráficos de payoff e exemplos numéricos em todos os capítulos. Clique para ampliar.</p></div>
-    <div class="pages">
-      <figure><img src="/assets/pagina-17.webp" alt="Página do cálculo de Black-Scholes" loading="lazy" width="910" height="1287"><figcaption><b>Black-Scholes passo a passo</b>Do d1 ao preço final.</figcaption></figure>
-      <figure><img src="/assets/pagina-21.webp" alt="Página com resumo das gregas" loading="lazy" width="910" height="1287"><figcaption><b>As gregas na prática</b>Tabela-resumo e gregas da carteira.</figcaption></figure>
-      <figure><img src="/assets/pagina-29.webp" alt="Página do iron condor" loading="lazy" width="910" height="1287"><figcaption><b>Estratégias com payoff</b>Breakevens e risco máximo.</figcaption></figure>
-      <figure><img src="/assets/pagina-39.webp" alt="Página de análise técnica" loading="lazy" width="910" height="1287"><figcaption><b>Análise técnica</b>Strike, prazo e estrutura pelo gráfico.</figcaption></figure>
-      <figure><img src="/assets/pagina-54.webp" alt="Página de estudo de caso" loading="lazy" width="910" height="1287"><figcaption><b>Estudos de caso</b>Iron condor com e sem ajuste.</figcaption></figure>
-      <figure><img src="/assets/pagina-2.webp" alt="Sumário do guia" loading="lazy" width="910" height="1287"><figcaption><b>Sumário completo</b>17 capítulos e 3 anexos.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section>
   <div class="wrap">
     <div class="head"><span class="label">// Para quem é</span><h2>Feito para quem está começando e quer aprender do jeito certo</h2></div>
@@ -436,7 +411,6 @@ footer a{color:var(--muted)}
 </main>
 
 <div class="mcta" id="mcta"><a class="btn" href="#oferta" data-checkout>Quero o guia · <span data-price></span></a></div>
-<dialog id="zoom"><img alt="" id="zoomImg"></dialog>
 
 <footer>
   <div class="wrap">
@@ -528,10 +502,7 @@ $("#tabs").innerHTML=ST.map((s,i)=>`<button role="tab" aria-selected="${i===0}" 
 $$("#tabs button").forEach(b=>b.addEventListener("click",()=>{cur=+b.dataset.i;$$("#tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));draw();}));
 $("#px").addEventListener("input",draw); addEventListener("resize",draw); draw();
 
-/* zoom das páginas e botão fixo no celular */
-const dlg=$("#zoom"),zi=$("#zoomImg");
-$$(".pages img").forEach(i=>i.addEventListener("click",()=>{zi.src=i.src;zi.alt=i.alt;dlg.showModal();}));
-dlg.addEventListener("click",()=>dlg.close());
+/* botão fixo no celular */
 const mc=$("#mcta"),of=$("#oferta");
 addEventListener("scroll",()=>{const r=of.getBoundingClientRect();mc.classList.toggle("show",scrollY>700&&!(r.top<innerHeight&&r.bottom>0));},{passive:true});
 </script>
