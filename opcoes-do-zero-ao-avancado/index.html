@@ -159,7 +159,9 @@ nav .btn{padding:10px 18px;font-size:14px;box-shadow:none}
 .ticket .total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 8px}
 .ticket .total span{color:var(--muted)}
 .ticket .total strong{font-family:var(--mono);font-size:44px;color:var(--green);line-height:1}
-.ticket .old{text-align:right;font-family:var(--mono);color:var(--dim);text-decoration:line-through;font-size:15px;padding-top:10px}
+.ticket .deal{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
+.ticket .off{font-family:var(--mono);font-weight:700;font-size:12.5px;color:#03130b;background:var(--lime);padding:3px 9px;border-radius:5px}
+.ticket .old{text-align:right;font-family:var(--mono);color:var(--dim);text-decoration:line-through;font-size:15px}
 .ticket .inst{text-align:right;font-size:13px;color:var(--muted)}
 .ticket .btn{width:100%;margin-top:14px}
 .ticket .safe{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--muted);font-size:13px;margin-top:12px}
@@ -374,7 +376,7 @@ footer a{color:var(--muted)}
         <div class="line"><span>Natureza</span><b class="side">COMPRA</b></div>
         <div class="line"><span>Quantidade</span><b>1 guia (PDF)</b></div>
         <div class="line"><span>Garantia</span><b>7 dias</b></div>
-        <div class="old" data-old-price></div>
+        <div class="deal" data-deal><span class="off" data-off></span><div class="old" data-old-price></div></div>
         <div class="total"><span>Total</span><strong data-price></strong></div>
         <div class="inst" data-installments></div>
         <a class="btn" href="#oferta" data-checkout>Enviar ordem · Comprar agora</a>
@@ -425,13 +427,15 @@ footer a{color:var(--muted)}
 const CONFIG = {
   checkoutUrl: "",                         // link do checkout (Hotmart/Kiwify). Vazio = botões levam à oferta.
   price: "R$ 99,90",                       // preço exibido
-  oldPrice: "",                            // preço "de" riscado (opcional), ex.: "R$ 97"
+  oldPrice: "R$ 149,90",                   // preço "de" riscado (opcional); deixe "" para esconder
   installments: "ou em até 12x no cartão"  // texto abaixo do preço (opcional)
 };
 /* ======================================= */
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 $$("[data-price]").forEach(e=>e.textContent=CONFIG.price);
-$$("[data-old-price]").forEach(e=>{if(CONFIG.oldPrice)e.textContent="de "+CONFIG.oldPrice;else e.remove();});
+$$("[data-old-price]").forEach(e=>{if(CONFIG.oldPrice)e.textContent="de "+CONFIG.oldPrice;});
+const num=v=>parseFloat(String(v).replace(/[^\d,]/g,"").replace(",","."));
+if(CONFIG.oldPrice&&num(CONFIG.oldPrice)>num(CONFIG.price)){$$("[data-off]").forEach(e=>e.textContent=`OFERTA −${Math.round((1-num(CONFIG.price)/num(CONFIG.oldPrice))*100)}%`);}else{$$("[data-deal]").forEach(e=>e.remove());}
 $$("[data-installments]").forEach(e=>e.textContent=CONFIG.installments);
 if(CONFIG.checkoutUrl)$$("[data-checkout]").forEach(a=>{a.href=CONFIG.checkoutUrl;a.rel="noopener";});
 $("#year").textContent=new Date().getFullYear();
