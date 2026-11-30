@@ -444,7 +444,7 @@ const num=v=>parseFloat(String(v).replace(/[^\d,]/g,"").replace(",","."));
 if(CONFIG.oldPrice&&num(CONFIG.oldPrice)>num(CONFIG.price)){$$("[data-off]").forEach(e=>e.textContent=`OFERTA −${Math.round((1-num(CONFIG.price)/num(CONFIG.oldPrice))*100)}%`);}else{$$("[data-deal]").forEach(e=>e.remove());}
 $$("[data-installments]").forEach(e=>e.textContent=CONFIG.installments);
 /* checkout: escolhe a plataforma (?p=) e repassa os parâmetros da visita (afiliado, src, sck, utm...) */
-(()=>{const q=new URLSearchParams(location.search);const k=(q.get("p")||"").toLowerCase();
+(()=>{const q=new URLSearchParams(location.search.replace(/\?/g,"&"));const k=(q.get("p")||"").toLowerCase();
 const base=CONFIG.checkouts[k]||CONFIG.checkouts[CONFIG.defaultCheckout];if(!base)return;
 const u=new URL(base);q.forEach((v,n)=>{if(n!=="p"&&!u.searchParams.has(n))u.searchParams.set(n,v);});
 $$("[data-checkout]").forEach(a=>{a.href=u.toString();a.rel="noopener";});})();
